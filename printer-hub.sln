@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "printer-hub", "printer-hub\printer-hub.csproj", "{28DD42A4-2E60-43A4-B324-7FC47F9FA2DD}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "MonaPrinterHub.Setup", "printer-hub.setup\printer-hub.setup.vdproj", "{9C870BD2-3672-4347-A542-D4F248AF33F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{28DD42A4-2E60-43A4-B324-7FC47F9FA2DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28DD42A4-2E60-43A4-B324-7FC47F9FA2DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28DD42A4-2E60-43A4-B324-7FC47F9FA2DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28DD42A4-2E60-43A4-B324-7FC47F9FA2DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C870BD2-3672-4347-A542-D4F248AF33F3}.Debug|Any CPU.ActiveCfg = Debug
+		{9C870BD2-3672-4347-A542-D4F248AF33F3}.Debug|Any CPU.Build.0 = Debug
+		{9C870BD2-3672-4347-A542-D4F248AF33F3}.Release|Any CPU.ActiveCfg = Release
+		{9C870BD2-3672-4347-A542-D4F248AF33F3}.Release|Any CPU.Build.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AF6A0269-1807-4847-A750-2187ECEAB9EB}
+	EndGlobalSection
+EndGlobal

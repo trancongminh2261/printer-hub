@@ -1,0 +1,77 @@
+﻿<Window x:Class="printer.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:printer.Views"
+        mc:Ignorable="d"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        xmlns:controls="clr-namespace:printer.Views.Controls"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="LoginWindow" Height="500" Width="800" Icon="/Images/main_icon.ico" WindowStartupLocation="CenterScreen">
+    <Border CornerRadius="0"
+            Background="White"
+            BorderBrush="{StaticResource PrimaryBrush}"
+            BorderThickness="4"
+           
+            SnapsToDevicePixels="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}" CornerRadius="0">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Image Source="/Images/main_icon.ico" Width="100" Height="100" Margin="0,0,0,20"/>
+                    <TextBlock Text="Mona Printer Hub" FontSize="24" Foreground="White" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="40">
+                <TextBlock 
+                    FontSize="32"
+                    Text="Đăng nhập" 
+                    TextAlignment="Center"
+                    Margin="0,0,0,20"
+                    Foreground="{StaticResource PrimaryBrush}"
+                />
+                <TextBox 
+                    Height="50"
+                    FontSize="18"
+                    Padding="10"
+                    Margin="0,0,0,10"
+                    materialDesign:HintAssist.Hint="Mã đăng nhập"
+                    x:Name="txtLoginCode"
+                />
+                <Button Width="200" Height="50"
+                   x:Name="btnLogin"
+                   Click="btnLogin_Click"
+                   Content="Đăng nhập"
+                   FontSize="18"
+                   Background="{StaticResource PrimaryBrush}"
+                   Foreground="White"
+                   Margin="0,10,0,10"
+                />
+                <Button Width="50" Height="50"
+                    x:Name="btnPaste"
+                    Click="btnPaste_Click"
+                    HorizontalAlignment="Right"
+                    Background="{StaticResource PrimaryBrush}"
+                    Foreground="White"
+                    Margin="0,0,0,10"
+                >
+                    <materialDesign:PackIcon Kind="ContentPaste" Width="24" Height="24"/>
+                </Button>
+                <TextBlock x:Name="tbError" Foreground="Red" TextAlignment="Center" Margin="0,10,0,0"/>
+                <TextBlock FontSize="14" TextAlignment="Center" Margin="0,20,0,0">
+                    <Hyperlink NavigateUri="https://nhahang.ai/login"
+                               RequestNavigate="Hyperlink_RequestNavigate">
+                        Bạn chưa có mã đăng nhập?
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

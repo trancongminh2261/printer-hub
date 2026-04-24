@@ -1,0 +1,45 @@
+﻿<Window x:Class="printer.Views.CreateNewLANDeviceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:printer.Views"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="CreateNewLANDeviceWindow" Height="180" Width="300" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Loaded="Window_Loaded">
+    <DockPanel>
+        <materialDesign:Card>
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" DockPanel.Dock="Bottom">
+                    <Button 
+                        Margin="20"
+                        x:Name="btnCancle"
+                        Content="Hủy"
+                        Height="40"
+                        IsCancel="True"
+                        Style="{StaticResource MaterialDesignOutlinedSecondaryButton}"   >
+                    </Button>
+                    <Button 
+                        Margin="20"
+                        x:Name="btnCreate"
+                        Content="Tạo"
+                        IsDefault="True"
+                        Height="40"
+                        IsEnabled="False"
+                        Click="btnCreate_Click"
+                        Style="{StaticResource MaterialDesignFlatSecondaryMidBgButton}">
+                    </Button>
+                </StackPanel>
+                <TextBox
+                materialDesign:HintAssist.Hint="IP/Address máy in"
+                x:Name="txtIp"
+                Margin="20"
+                FontSize="20"
+                    TextChanged="txtIp_TextChanged"
+                Style="{StaticResource MaterialDesignFilledTextBox}"
+        ></TextBox>
+            </DockPanel>
+        </materialDesign:Card>
+    </DockPanel>
+</Window>

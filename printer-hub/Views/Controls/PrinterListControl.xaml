@@ -1,0 +1,298 @@
+﻿<UserControl x:Class="printer.Views.Controls.PrinterListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:printer.Views.Controls"
+             mc:Ignorable="d"
+             xmlns:vm="clr-namespace:printer.ViewModels"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             d:DesignHeight="450" d:DesignWidth="950">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SectionCardBrush" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="SectionBorderBrush" Color="#FFD8E9FF" />
+        <Style x:Key="PrimaryActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryDarkBrush}" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style x:Key="SecondaryActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Background" Value="#FFF1F9FF" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryDarkBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource SectionBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </UserControl.Resources>
+    <!-- DataContext được set trong code-behind SendData() method -->
+
+    <Grid Background="{StaticResource PrimaryLightBrush}" Margin="10" Opacity="0.85">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SectionCardBrush}" CornerRadius="24" Padding="16" Margin="0,0,0,16" BorderBrush="{StaticResource SectionBorderBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.4*" />
+                    <ColumnDefinition Width="0.1*" />
+                    <ColumnDefinition Width="1.6*" />
+                </Grid.ColumnDefinitions>
+
+                <ListBox 
+                     FontSize="16"
+                     Background="{StaticResource PrimaryLightBrush}"
+                     BorderThickness="0"
+                     materialDesign:ColorZoneAssist.Mode="PrimaryDark"
+                     Style="{StaticResource MaterialDesignToolToggleListBox}"
+                     SelectedIndex="{Binding ConnectType , Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     >
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal" Margin="8">
+                            <materialDesign:PackIcon Kind="Usb" Width="20" Height="20" Margin="0,0,8,0"/>
+                            <TextBlock Text="USB" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal" Margin="8">
+                            <materialDesign:PackIcon Kind="Network" Width="20" Height="20" Margin="0,0,8,0"/>
+                            <TextBlock Text="LAN" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal" Margin="8">
+                            <materialDesign:PackIcon Kind="Bluetooth" Width="20" Height="20" Margin="0,0,8,0"/>
+                            <TextBlock Text="Bluetooth" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" >
+                    <Button
+                        Margin="0,0,10,0"
+                        Width="45"
+                        Background="{StaticResource PrimaryTransparentBrush}"
+                        Style="{StaticResource MaterialDesignIconButton}"
+                        x:Name="btnRefresh"
+                        Click="btnRefresh_Click"
+                        >
+                        <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20"/>
+                    </Button>
+                    <Button
+                        Margin="0,0,10,0"
+                        FontSize="16"
+                        Style="{StaticResource PrimaryActionButton}"
+                        x:Name="btnScanPrinter"
+                        Click="btnScanPrinter_Click"
+                        >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="LineScan" Width="20" Height="20" Margin="0,0,8,0"/>
+                            <TextBlock Text="Quét máy in mới" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        x:Name="btnCreateNewLanDevice"
+                        Click="btnCreateNewLanDevice_Click"
+                        Margin="0,0,10,0"
+                        FontSize="16"
+                        IsEnabled="{Binding IsShowAddNewButton}"
+                        Style="{StaticResource PrimaryActionButton}"
+                        >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Add" Width="20" Height="20" Margin="0,0,8,0"/>
+                            <TextBlock Text="Tạo mới" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="{StaticResource SectionCardBrush}" CornerRadius="24" Padding="18" BorderBrush="{StaticResource SectionBorderBrush}" BorderThickness="1">
+            <DataGrid
+                    SelectionMode="Single"
+                    SelectionUnit="FullRow"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    VirtualizingPanel.IsVirtualizing="False"
+                    EnableRowVirtualization="False"
+                    EnableColumnVirtualization="False"
+                    ItemsSource="{Binding PrinterList, Mode=TwoWay}"
+                    HeadersVisibility="All"
+                    RowBackground="#FFF8FBFF"
+                    AlternatingRowBackground="#FFF4F9FF"
+                    GridLinesVisibility="Horizontal"
+                    HorizontalGridLinesBrush="#FFE6EEFF"
+                    VerticalGridLinesBrush="#FFE6EEFF"
+                    Background="{StaticResource SectionCardBrush}"
+                    >
+                <DataGrid.Columns>
+                    <DataGridTextColumn 
+                        Width="250"
+                        Header="Tên/IP máy in" 
+                        Binding="{Binding DeviceName}"
+                        IsReadOnly="True"
+                        FontSize="20"/>
+                    <DataGridTemplateColumn Header="Khổ giấy" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ComboBox 
+                                    FontSize="20"
+                                    IsEditable="False"
+                                    x:Name="cbbpaper_size_width"
+                                    SelectionChanged="cbbpaper_size_width_SelectionChanged"
+                                    ItemsSource="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.PaperSize}"
+                                    SelectedItem="{Binding paper_size_widthName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    >
+                                    <ComboBox.ItemContainerStyle>
+                                        <Style TargetType="ComboBoxItem">
+                                            <Setter Property="FontSize" Value="20"/>
+                                            <Setter Property="Padding" Value="20"/>
+                                            <Setter Property="Width" Value="150"/>
+                                        </Style>
+                                    </ComboBox.ItemContainerStyle>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Lệnh in" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ComboBox 
+                                    FontSize="20"
+                                    IsEditable="False"
+                                    x:Name="cbbPrinterMode"
+                                    SelectionChanged="cbbPrinterMode_SelectionChanged"
+                                    ItemsSource="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.PrinterType}"
+                                    SelectedValue="{Binding printer_mode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    SelectedValuePath="Id"
+                                    DisplayMemberPath="Name"
+                                    >
+                                    <ComboBox.ItemContainerStyle>
+                                        <Style TargetType="ComboBoxItem">
+                                            <Setter Property="FontSize" Value="20"/>
+                                            <Setter Property="Padding" Value="20"/>
+                                            <Setter Property="Width" Value="150"/>
+                                        </Style>
+                                    </ComboBox.ItemContainerStyle>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Quầy" Width="250">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ComboBox 
+                                    FontSize="20"
+                                    IsEditable="False"
+                                    x:Name="cbbCounter"
+                                    SelectionChanged="cbbCounter_SelectionChanged"
+                                    ItemsSource="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.Stations}"
+                                    SelectedValue="{Binding station_id, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    DisplayMemberPath="Name"
+                                    SelectedValuePath="Id"
+                                    >
+                                    <ComboBox.ItemContainerStyle>
+                                        <Style TargetType="ComboBoxItem">
+                                            <Setter Property="FontSize" Value="20"/>
+                                            <Setter Property="Padding" Value="10"/>
+                                            <Setter Property="Width" Value="250"/>
+                                        </Style>
+                                    </ComboBox.ItemContainerStyle>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Mở két tiền">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ToggleButton
+                                    x:Name="tbtis_open_cash_drawer"
+                                    Click="tbtis_open_cash_drawer_Click"
+                                    IsChecked="{Binding is_open_cash_drawer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="60"
+                                    Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Đảo ngược màu">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ToggleButton
+                                    x:Name="tbtis_color_inversion"
+                                    Click="tbtis_color_inversion_Click"
+                                    IsChecked="{Binding is_color_inversion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="60"
+                                    Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Trạng thái">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <ToggleButton
+                                    IsChecked="{Binding is_active, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Click="tbtis_active_Click"
+                                    x:Name="tbtis_active"
+                                    Width="40"
+                                    Height="40"
+                                    Content="{materialDesign:PackIcon Kind=Close,Size=21}" >
+                                    <ToggleButton.Style>
+                                        <Style
+                                           TargetType="ToggleButton"
+                                           BasedOn="{StaticResource MaterialDesignActionToggleButton}">
+                                            <Style.Triggers>
+                                                <Trigger Property="IsChecked" Value="False">
+                                                    <Setter Property="Background" Value="Gray"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ToggleButton.Style>
+                                </ToggleButton>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Chức năng">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate >
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Height="40"
+                                        Width="80"
+                                        x:Name="btnTestPrinter"
+                                        Click="btnTestPrinter_Click"
+                                        Content="In thử"
+                                        materialDesign:ButtonProgressAssist.Value="-1"
+                                        Margin="0,0,10,0"
+                                        Style="{StaticResource MaterialDesignFlatSecondaryMidBgButton}" />
+                                    <Button
+                                        Height="40"
+                                        Width="40"
+                                        x:Name="btnRemove"
+                                        Click="btnRemove_Click"
+                                        materialDesign:ButtonProgressAssist.Value="-1"
+                                        Style="{StaticResource MaterialDesignIconButton}" >
+                                        <materialDesign:PackIcon
+                                            Kind="Delete" />
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="{Binding RowColor}" />
+                    </Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+        </Border>
+
+    </Grid>
+</UserControl>
